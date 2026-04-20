@@ -1,0 +1,431 @@
+#app {
+	$grey: #f3f3f3;
+	$border-grey: #adadad;
+	$black: hwb(0 7% 93%);
+	$gold: #b0a742;
+	$red: #ff4437;
+
+	* {
+		box-sizing: border-box;
+		font-family: 'Sen', sans-serif;
+		font-optical-sizing: auto;
+		font-weight: normal;
+		font-style: normal;
+	}
+
+	[v-cloak] {
+		display: none;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	p {
+		margin: unset;
+		color: $black;
+	}
+
+	h1,
+	h2 {
+		font-weight: 600;
+	}
+
+	.button,
+	button {
+		min-width: 150px;
+		width: auto;
+		height: 35px;
+		background-color: $grey;
+		border: 1px solid darken($border-grey, 10%);
+		border-radius: 3px;
+		font-size: 14px;
+		cursor: pointer;
+		transition: all 0.2s ease;
+
+		&:hover {
+			text-decoration: none;
+			border-color: darken($border-grey, 50%);
+			background-color: darken($grey, 2%);
+		}
+
+		&.window {
+			background-color: transparent;
+			&:hover {
+				background-color: darken(#fff, 2%);
+			}
+		}
+	}
+
+	input {
+		outline: 0px solid rgba($border-grey, 0.4);
+		transition: outline 0.2s ease;
+
+		&:focus {
+			outline-width: 3px;
+		}
+	}
+
+	box-sizing: border-box;
+	height: 100vh;
+	padding: 40px;
+
+	.page-heading {
+		margin-bottom: 40px;
+		display: flex;
+		justify-content: space-between;
+
+		h1 {
+			font-size: 40px;
+		}
+
+		.right {
+			button {
+				border: 1px solid $red;
+				color: $red;
+			}
+		}
+	}
+
+	.app-inner {
+		height: 100%;
+		display: flex;
+		gap: 60px;
+
+		.players-wrap {
+			flex: 1;
+
+			.add-player {
+				padding: 20px;
+				margin-bottom: 30px;
+				background-color: $grey;
+				border: 1px solid $border-grey;
+				border-radius: 5px;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+
+				&-input {
+					width: 100%;
+					height: 35px;
+					padding: 0 10px;
+					border: 1px solid $border-grey;
+					border-radius: 3px;
+					display: inline-block;
+				}
+
+				&-button {
+					width: 100%;
+				}
+			}
+
+			.no-team {
+				height: 100%;
+				border-radius: 5px;
+				overflow: hidden;
+				transition: all 0.2s ease;
+				border: 1px solid transparent;
+
+				&.dropping-player {
+					padding: 10px 15px 0;
+					background-color: $grey;
+					border-color: $border-grey;
+				}
+
+				.player-list {
+					&.static {
+						pointer-events: none;
+					}
+
+					h2 {
+						display: flex;
+						align-items: center;
+						gap: 10px;
+						pointer-events: none;
+
+						.list-count {
+							width: 20px;
+							height: 20px;
+							color: $border-grey;
+							font-size: 18px;
+							// background-color: $gold;
+							// color: #fff;
+							// border-radius: 100%;
+							// font-size: 14px;
+							// // font-weight: 600;
+							// display: flex;
+							// justify-content: center;
+							// align-items: center;
+						}
+					}
+
+					.no-players {
+						padding: 5px 10px 5px 0;
+						color: $border-grey;
+					}
+
+					.player {
+						padding: 5px 0 5px 0;
+						border-radius: 3px;
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+						transition: padding 0.2s ease;
+						cursor: grab;
+
+						&.dragging {
+							opacity: 0.4;
+						}
+
+						&:hover {
+							padding-left: 10px;
+							padding-right: 10px;
+							background-color: $grey;
+
+							.actions-wrap {
+								.action {
+									opacity: 1;
+									pointer-events: all;
+								}
+							}
+						}
+
+						.player-name-wrap {
+							display: flex;
+							align-items: center;
+							gap: 5px;
+
+							span:first-child {
+								white-space: nowrap;
+							}
+						}
+
+						.actions-wrap {
+							width: 100%;
+							height: 100%;
+							display: flex;
+							justify-content: flex-end;
+							align-items: center;
+							gap: 8px;
+
+							&.is-marked {
+								.action.mark-player {
+									opacity: 1;
+									pointer-events: all;
+									filter: none;
+								}
+							}
+
+							.action {
+								display: flex;
+								align-items: center;
+								opacity: 0;
+								pointer-events: none;
+								cursor: pointer;
+								transition: all 0.2s ease;
+
+								&:hover {
+									transform: scale(1.3);
+								}
+
+								&.remove-player {
+									font-size: 16px;
+								}
+
+								&.mark-player {
+									font-size: 18px;
+									filter: saturate(0);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.vr {
+			width: 1px;
+			border-left: 1px solid $border-grey;
+		}
+
+		.teams-wrap {
+			flex: 2;
+
+			.actions {
+				height: 30px;
+				margin-bottom: 20px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+
+				.left {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+
+					.random-fill-teams button {
+						width: 170px;
+					}
+				}
+
+				.right {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+
+					.add-team {
+					}
+
+					.remove-team {
+					}
+				}
+			}
+
+			.teams {
+				height: 100%;
+				display: flex;
+				gap: 15px;
+
+				.team {
+					flex: 1;
+					border-radius: 5px;
+					overflow: hidden;
+					transition: all 0.2s ease;
+					border: 1px solid transparent;
+
+					&:first-child {
+						padding-left: 0;
+					}
+
+					&.dropping-player {
+						padding: 10px 15px 0;
+						background-color: $grey;
+						border-color: $border-grey;
+					}
+
+					h2 {
+						display: flex;
+						align-items: center;
+						gap: 6px;
+						pointer-events: none;
+
+						.list-count {
+							width: 20px;
+							height: 20px;
+							color: $border-grey;
+							font-size: 18px;
+							line-height: 18px;
+							// background-color: $gold;
+							// color: #fff;
+							// border-radius: 100%;
+							// font-size: 14px;
+							// // font-weight: 600;
+							// display: flex;
+							// justify-content: center;
+							// align-items: center;
+						}
+					}
+
+					.player-list {
+						&.static {
+							pointer-events: none;
+						}
+
+						.no-players {
+							padding: 5px 10px 5px 0;
+							color: $border-grey;
+						}
+
+						.player {
+							padding: 5px 0 5px 0;
+							border-radius: 3px;
+							display: flex;
+							justify-content: space-between;
+							align-items: center;
+							transition: padding 0.2s ease;
+							cursor: grab;
+
+							&.dragging {
+								opacity: 0.4;
+								cursor: grabbing;
+							}
+
+							&:hover {
+								padding-left: 10px;
+								padding-right: 10px;
+								background-color: $grey;
+
+								.actions-wrap {
+									.action {
+										opacity: 1;
+										pointer-events: all;
+									}
+								}
+							}
+
+							.player-name-wrap {
+								display: flex;
+								align-items: center;
+								gap: 5px;
+
+								span:first-child {
+									white-space: nowrap;
+								}
+							}
+
+							.captain {
+								// padding: 0px 4px;
+								// background-color: $grey;
+								// border-radius: 3px;
+								font-size: 18px;
+								// color: #555;
+							}
+						}
+
+						.actions-wrap {
+							width: 100%;
+							height: 100%;
+							display: flex;
+							justify-content: flex-end;
+							align-items: center;
+							gap: 8px;
+
+							&.is-marked {
+								.action.mark-player {
+									opacity: 1;
+									pointer-events: all;
+									filter: none;
+								}
+							}
+
+							.action {
+								display: flex;
+								align-items: center;
+								opacity: 0;
+								pointer-events: none;
+								cursor: pointer;
+								transition: all 0.2s ease;
+
+								&:hover {
+									transform: scale(1.3);
+								}
+
+								&.remove-player {
+									font-size: 16px;
+								}
+
+								&.mark-player {
+									font-size: 18px;
+									filter: saturate(0);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

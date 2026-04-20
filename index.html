@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickme</title>
+
+    <link rel="icon" href="./favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sen:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+
+    <!-- App -->
+    <div id="app">
+        <div class="page-heading">
+            <div class="left">
+                <h1>Pickme! 🖐</h1>
+                <h4>For player drafts and what not...</h4>
+            </div>
+            <div class="right">
+                <button class="button window" @click="clearEverything">💀 Clear everything</button>
+            </div>
+        </div>
+
+        <div class="app-inner">
+            <div class="players-wrap">
+                <div class="add-player">
+                    <h4>Add a new player</h4>
+                    <input class="add-player-input" type="text" placeholder="👤 Type player name" v-model="newPlayerName" @keypress.enter="addNewPlayer">
+                    <button class="add-player-button" @click="addNewPlayer">🤝 Add 'em</button>
+                </div>
+                <div v-cloak class="no-team" @dragenter="listenForNewPlayer" @dragleave="stopListeningForNewPlayer" @dragover.prevent="allowDrop" @drop="playerDrop($event, true)">
+                    <div class="player-list" ref="player-list-2">
+                        <h2>All available players <div class="list-count">({{ allPlayersSorted.length }})</div></h2>
+                        <div class="player" draggable="true" v-for="player in allPlayersSorted" :key="player.id" :data-player-id="player.id" @dragstart="playerDragStart($event, 'allPlayers')" @dragend="playerDragEnd">
+                            <span class="player-name-wrap">
+                                <span>{{ player.name }}</span>
+                            </span>
+                            <span :class="{'actions-wrap': true, 'is-marked': player.isMarked}">
+                                <div class="action mark-player" title="Mark player" @click="markPlayer(player)">⭐</div>
+                                <div class="action remove-player" title="Remove player" @click="deletePlayer(player, 'allPlayers')">🗑️</div>
+                            </span>
+                        </div>
+                        <div class="no-players" v-if="!allPlayersSorted.length">
+                            List is empty
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vr"></div>
+    
+            <div class="teams-wrap">
+                <div class="actions">
+                    <div class="left">
+                        <div class="clear-teams">
+                            <button class="button window" @click="restoreAllPlayersToDraftList(false)">🗑️ Clear all teams</button>
+                        </div>
+                        <div class="random-fill-teams">
+                            <button class="button" @click="randomFillTeams">🤞 Random fill teams</button>
+                        </div>
+                    </div>
+                    <div class="right">
+                        <div class="remove-team">
+                            <button class="button window" @click="removeTeam">🔪 Remove team</button>
+                        </div>
+                        <div class="add-team">
+                            <button class="button" @click="addNewTeam">🆚 Add team</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="teams">
+                    <div v-cloak class="team" v-for="team in allTeams" :key="team.id" :data-team-id="team.id" @dragenter="listenForNewPlayer" @dragleave="stopListeningForNewPlayer" @dragover.prevent="allowDrop" @drop="playerDrop">
+                        <h2 >Team {{ team.id }} <div class="list-count">({{ team.players.length }})</div></h2>
+                        <div class="player-list" ref="player-list">
+                            <div class="player" draggable="true" v-for="(player, index) in team.players" :key="player.id" :data-player-id="player.id" @dragstart="playerDragStart($event, 'allTeams')" @dragend="playerDragEnd">
+                                <span class="player-name-wrap">
+                                    <span>{{ player.name }}</span>
+                                    <span :class="{ 'captain': !index }" title="captain">{{ !index ? '👑' : '' }}</span>
+                                </span>
+                                <span :class="{'actions-wrap': true, 'is-marked': player.isMarked}">
+                                    <div class="action remove-player" title="Remove player" @click="deletePlayer(player, 'allTeams')">🗑️</div>
+                                </span>
+                            </div>
+                            <div class="no-players" v-if="!team.players.length">
+                                List is empty
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Scripts -->
+    <script type="importmap">
+        {
+          "imports": {
+            "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js"
+          }
+        }
+      </script>
+      <script type="module" src="./js/app.js"></script>
+</body>
+</html>
